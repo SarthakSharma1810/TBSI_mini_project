@@ -1,0 +1,268 @@
+:root {
+  --bg: #f3f5fb;
+  --surface: #ffffff;
+  --surface-muted: #f8f9ff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #5b6cff;
+  --accent-strong: #4557f5;
+  --danger: #e6396e;
+  --border: #d9def0;
+  --calendar-line: #e6e9f7;
+  --shadow: 0 10px 28px rgba(76, 91, 164, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(150deg, #f6f8ff 0%, #edf2ff 55%, #f4f7fb 100%);
+  padding: 1.5rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.app-header {
+  margin-bottom: 1.25rem;
+}
+
+.app-header p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(225, 230, 247, 0.8);
+  padding: 1rem;
+}
+
+.panel h2 {
+  margin-bottom: 0.9rem;
+}
+
+#event-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  font-size: 0.92rem;
+  color: #3f4a64;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  border-radius: 10px;
+  padding: 0.65rem 0.7rem;
+  color: var(--text);
+}
+
+input:focus,
+button:focus {
+  outline: 3px solid rgba(91, 108, 255, 0.2);
+  outline-offset: 1px;
+}
+
+.message {
+  margin-top: 0.85rem;
+  min-height: 1.2rem;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.55rem 0.8rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+}
+
+.btn-toggle,
+.btn-delete {
+  background: #fff;
+  border-color: var(--border);
+  color: #344055;
+}
+
+.btn-toggle.active {
+  background: rgba(91, 108, 255, 0.1);
+  border-color: rgba(91, 108, 255, 0.35);
+  color: #2f3ccf;
+}
+
+.toggle-group {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.event-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.event-title {
+  font-weight: 700;
+}
+
+.event-time {
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.empty-state {
+  color: var(--muted);
+  font-style: italic;
+  padding: 0.75rem;
+  background: var(--surface-muted);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+.calendar-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 68px repeat(7, minmax(120px, 1fr));
+  min-width: 960px;
+}
+
+.calendar-header {
+  position: sticky;
+  top: 0;
+  background: #eef1ff;
+  border-bottom: 1px solid var(--border);
+  z-index: 4;
+  padding: 0.55rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.corner-cell {
+  background: #e6ebff;
+}
+
+.time-column,
+.day-column {
+  position: relative;
+  height: 1200px;
+  border-right: 1px solid var(--calendar-line);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(50px - 1px),
+    var(--calendar-line) calc(50px - 1px),
+    var(--calendar-line) 50px
+  );
+}
+
+.time-column {
+  background: #f6f8ff;
+}
+
+.time-label {
+  position: absolute;
+  left: 6px;
+  transform: translateY(-50%);
+  font-size: 0.78rem;
+  color: #687189;
+}
+
+.day-column {
+  background-color: #fbfcff;
+}
+
+.calendar-event {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  border-radius: 8px;
+  background: rgba(91, 108, 255, 0.9);
+  color: #fff;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 16px rgba(53, 70, 189, 0.22);
+  overflow: hidden;
+  font-size: 0.8rem;
+}
+
+.calendar-event strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-event span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.74rem;
+  opacity: 0.92;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time-Based Scheduler Interface (TBSI)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header card">
+    <h1>Time-Based Scheduler Interface (TBSI)</h1>
+    <p>Plan your week, avoid overlaps, and stay organized.</p>
+  </header>
+
+  <main class="app-layout">
+    <section class="panel card">
+      <h2>Add Event</h2>
+      <form id="event-form" novalidate>
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" placeholder="e.g. Team Standup" required />
+
+        <label for="start">Start</label>
+        <input id="start" name="start" type="datetime-local" required />
+
+        <label for="end">End</label>
+        <input id="end" name="end" type="datetime-local" required />
+
+        <button type="submit" class="btn btn-primary">Add Event</button>
+      </form>
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel card content-panel">
+      <div class="toolbar">
+        <h2>Your Schedule</h2>
+        <div class="toggle-group" role="tablist" aria-label="View toggles">
+          <button id="list-view-btn" class="btn btn-toggle active" type="button">List View</button>
+          <button id="calendar-view-btn" class="btn btn-toggle" type="button">Calendar View</button>
+        </div>
+      </div>
+
+      <div id="list-view" class="view"></div>
+
+      <div id="calendar-view" class="view hidden">
+        <div class="calendar-wrapper">
+          <div id="calendar-grid" class="calendar-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
